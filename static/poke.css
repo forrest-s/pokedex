@@ -1,19 +1,118 @@
+/* Both fonts are under the SIL Open Font License, see static/fonts. */
+@font-face {
+  font-family: 'Jersey 15';
+  src: url('fonts/jersey-15.woff2') format('woff2');
+  /* One weight covers all of them, so browsers don't fake a bolder one. */
+  font-weight: 100 900;
+  size-adjust: 115%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'VT323';
+  src: url('fonts/vt323.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* Start every browser from the same plain look. Kept first, so everything below
+   overrides it. */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  border: 0 solid;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+h1,
+h2 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+img,
+svg {
+  display: block;
+  vertical-align: middle;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+button,
+input,
+select {
+  color: inherit;
+  font-family: inherit;
+  font-size: 100%;
+  line-height: inherit;
+}
+[type="search"] {
+  -webkit-appearance: textfield;
+  appearance: textfield;
+}
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
 :root {
     --main-bg-color: #fe0065;
     --secondary-bg-color: #f2f2f2;
     --main-screen-bg-color: #98cb98;
-    --secondary-screen-bg-color: #9e9d9d;
     --main-buttons-color: #585858;
     --square-buttons-color: #7ca9f7;
+    --page-bg-color: #e6f2e6;
   }
 
+  html {
+    background-color: var(--page-bg-color);
+    color: black;
+  }
+
+  /* VT323 is small for its size, so the base text is larger than usual. */
+  body {
+    font-family: 'VT323', ui-monospace, monospace;
+    font-size: 1.25rem;
+  }
+
+  h1,
+  h2 {
+    font-family: 'Jersey 15', system-ui, sans-serif;
+  }
+
+  /* Stats screen: every stat is a label with its value underneath. */
   #about-screen {
-    display: flex;
+    width: 184px;
+    height: 68px;
+    padding: 0;
   }
-
-  #about-screen section {
+  #about-screen dl {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 3px;
+    width: 100%;
     text-align: center;
-    line-height: 1.23;
+  }
+  #about-screen .stat-wide {
+    grid-column: 1 / -1;
+    padding: 0 4px;
+  }
+  #about-screen dt {
+    color: #1f4d1f;
+    font-size: 10px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  #about-screen dd {
+    font-size: 12px;
+    line-height: 0.95;
   }
   
   .red {
@@ -55,13 +154,12 @@
   }
   
   article#pokedexLayout {
-    height: 100vh;
-    width: 100vw;
+    width: 100%;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
-    padding-top: 4rem;
+    padding: 1rem 0;
   }
   
   .logo {
@@ -163,17 +261,42 @@
     margin-right: 10px;
   }
   /* poke-dex */
+  /* The artwork is drawn at a fixed 456x342, so each screen size scales the
+     whole thing with zoom instead of resizing every part. */
   #pokedex {
     height: 342px;
     width: calc(228px * 2);
     display: flex;
+    flex-shrink: 0;
     border-radius: 10px;
+    zoom: 1.35;
   }
-  
-  @media only screen and (max-width: 600px) {
+
+  /* tablet */
+  @media only screen and (min-width: 768px) {
     #pokedex {
-      width: 95%;
-      max-width: 456px;
+      zoom: 1.6;
+    }
+  }
+
+  /* desktop */
+  @media only screen and (min-width: 1024px) {
+    #pokedex {
+      zoom: 2;
+    }
+  }
+
+  /* short laptop screens: keep the whole pokedex in view */
+  @media only screen and (min-width: 1024px) and (max-height: 780px) {
+    #pokedex {
+      zoom: 1.6;
+    }
+  }
+
+  /* large desktop */
+  @media only screen and (min-width: 1280px) and (min-height: 940px) {
+    #pokedex {
+      zoom: 2.4;
     }
   }
   
@@ -299,10 +422,9 @@
     background-color: var(--main-screen-bg-color);
     border: solid black 2px;
     border-radius: 5%;
-    /* background-image: url(https://assets.pokemon.com/assets/cms2/img/pokedex/full/001.png); */
-    background-position: center;
+    /* The picture, its size and its position are set for each pokemon. */
     background-repeat: no-repeat;
-    background-size: 100%;
+    image-rendering: pixelated;
   }
   
   .bottom-screen-lights {
@@ -352,28 +474,27 @@
   
   .long-button {
     width: 35px;
-    height: 2px;
+    height: 7px;
     border-radius: 50px;
     border: 2px solid black;
   }
   
-  .green-screen {
-    width: 80px;
-    height: 30px;
-    border-radius: 5px;
-    border: solid black 2px;
-    background-color: #3ab47d;
+  /* The name is the main label, so it gets the brightest box. */
+  .name-box {
     display: flex;
-    justify-content: center;
     align-items: center;
+    box-sizing: border-box;
+    width: 86px;
+    height: 34px;
+    padding: 0 1px;
+    border: 2px solid black;
+    border-radius: 4px;
+    background-color: #FFDE00;
   }
   
   #name-screen {
     width: 100%;
     text-align: center;
-    font-size: 0.75rem;
-    overflow-wrap: break-word;
-    line-height: 1;
   }
   
   .circle {
@@ -420,6 +541,7 @@
   }
   
   .nav-button {
+    position: relative;
     height: 52px;
     width: 52px;
     display: flex;
@@ -469,6 +591,53 @@
     right: 19.5px;
   }
   
+  /* Left and right arrows on the d-pad */
+  .nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    width: 28px;
+    height: 30px;
+    border-radius: 5px;
+  }
+  .nav-arrow-left {
+    left: -8px;
+    justify-content: flex-start;
+    padding-left: 10px;
+    box-sizing: border-box;
+  }
+  .nav-arrow-right {
+    right: -8px;
+    justify-content: flex-end;
+    padding-right: 10px;
+    box-sizing: border-box;
+  }
+  .nav-arrow::before {
+    content: '';
+    border: solid transparent;
+    border-width: 4px 7px;
+  }
+  .nav-arrow-left::before {
+    border-left-width: 0;
+    border-right-color: white;
+  }
+  .nav-arrow-right::before {
+    border-right-width: 0;
+    border-left-color: white;
+  }
+  .nav-arrow-left:hover::before {
+    border-right-color: #FFDE00;
+  }
+  .nav-arrow-right:hover::before {
+    border-left-color: #FFDE00;
+  }
+  .nav-arrow:focus-visible {
+    outline: 2px solid white;
+  }
+  
   .bottom-right-nav-container {
     display: flex;
     justify-content: center;
@@ -483,8 +652,8 @@
   
   .bottom-right-nav-container .small-light {
     border: solid black 2px;
-    width: 7px;
-    height: 7px;
+    width: 11px;
+    height: 11px;
     margin-right: 3px;
     margin-top: 10px;
   }
@@ -508,6 +677,10 @@
     grid-template-rows: 24% repeat(4, 19%);
     border-bottom: solid black 3px;
     border-bottom-right-radius: 10px;
+    /* Cuts the corner away along the outer edge of the black line. */
+    clip-path: polygon(-2px 39.5px, 138.9px 39.5px, 158.9px 74.5px, 100% 74.5px, 100% 100%, -2px 100%);
+    /* Overlaps the left panel's border, so no gap shows between the two. */
+    box-shadow: -2px 0 black;
   }
   #right-panel::before {
     content: '';
@@ -515,7 +688,7 @@
     left: 0px;
     bottom: 0;
     width: 100%;
-    height: 265px;
+    height: 264px;
     border-right: solid black 3px;
     border-bottom-right-radius: 7px;
   }
@@ -529,18 +702,16 @@
   .right-panel-screen {
     width: 146px;
     height: 64px;
-    background-color: var(--secondary-screen-bg-color);
+    background-color: var(--main-screen-bg-color);
     border: solid black 2px;
     border-radius: 4px;
-    font-size: x-small;
-    padding-left: 2px;
-    padding-right: 2px;
+    font-size: 13px;
+    padding: 0 4px;
     display: flex;
     align-items: center;
     justify-content: center;
-    text-align: left;
-    padding-left: 8px;
-    line-height: 2;
+    text-align: center;
+    line-height: 1;
   }
   
   /* square buttons grid */
@@ -551,11 +722,11 @@
   }
   
   .blue-squares-container {
-    width: 160px;
+    width: 188px;
     margin-top: 0.5rem;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 21px);
   }
   .blue-square {
     display: flex;
@@ -565,7 +736,7 @@
     /* width: 2rem; */
     /* height: 1.5rem; */
     line-height: 1;
-    font-size: xx-small;
+    font-size: 9.5px;
     word-wrap: break-word;
     border: black 1px solid;
     background-color: var(--square-buttons-color);
@@ -589,8 +760,8 @@
   }
   .small-reds-container .small-light {
     border: solid black 2px;
-    width: 7px;
-    height: 7px;
+    width: 11px;
+    height: 11px;
     margin-right: 10px;
     margin-top: 10px;
   }
@@ -627,7 +798,7 @@
   
   .thin-button {
     width: 35px;
-    height: 2px;
+    height: 7px;
     border: 2px solid black;
     background-color: var(--main-buttons-color);
     margin-left: 10px;
@@ -659,8 +830,625 @@
   }
   
   .bottom-screens-container .right-panel-screen {
-    width: 75px;
+    width: 60px;
     height: 25px;
-    line-height: 1;
+    font-size: 12px;
+  }
+
+  /* Wider so that two types fit. */
+  .bottom-screens-container #type-screen {
+    width: 92px;
+    padding: 0 2px;
+    white-space: nowrap;
+  }
+
+  /* MOBILE: stack the two halves. Kept last so it overrides the rules above. */
+  @media only screen and (max-width: 639px) {
+    #pokedex {
+      flex-direction: column;
+      width: 228px;
+      height: auto;
+      zoom: 1.35;
+    }
+    #left-panel {
+      width: 100%;
+      height: 342px;
+      border-radius: 10px 10px 0 0;
+    }
+    #right-panel {
+      width: 100%;
+      height: 265px;
+      grid-template-rows: repeat(4, 1fr);
+      border: solid black 3px;
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      clip-path: none;
+      box-shadow: 0 -2px black;
+    }
+    /* The cut-out corner and its border only make sense side by side. */
+    #right-panel::before,
+    .empty-container {
+      display: none;
+    }
+  }
+  @media only screen and (min-width: 360px) and (max-width: 639px) {
+    #pokedex {
+      zoom: 1.5;
+    }
+  }
+  @media only screen and (min-width: 410px) and (max-width: 639px) {
+    #pokedex {
+      zoom: 1.7;
+    }
+  }
+
+  /* SEARCH AND BUTTONS */
+  .chunky-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 0 1.25rem;
+    border: 3px solid black;
+    border-radius: 8px;
+    background-color: white;
+    color: black;
+    font-size: 1.25rem;
+    box-shadow: inset -3px -3px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+  }
+  .chunky-button-yellow {
+    background-color: #FFDE00;
+  }
+  .chunky-button:hover {
+    filter: brightness(0.93);
+  }
+  .chunky-button:active {
+    box-shadow: inset 3px 3px rgba(0, 0, 0, 0.25);
+  }
+  .chunky-button:focus-visible,
+  .search input:focus-visible,
+  .home a:not(.nav-arrow):focus-visible {
+    outline: 3px solid #3B4CCA;
+    outline-offset: 2px;
+  }
+
+  .search {
+    display: flex;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 30rem;
+  }
+  .search-field {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+  .search input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 0.75rem;
+    border: 3px solid black;
+    border-radius: 8px;
+    background-color: var(--main-screen-bg-color);
+    color: black;
+    font-size: 1.25rem;
+    text-align: left;
+  }
+  .search input::placeholder {
+    color: #1f3d1f;
+    opacity: 1;
+  }
+  .search-suggestions {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 10;
+    overflow: hidden;
+    border: 3px solid black;
+    border-radius: 8px;
+    background-color: white;
+    list-style: none;
+    text-align: left;
+  }
+  .search-suggestions a {
+    display: block;
+    padding: 0.6rem 0.75rem;
+  }
+  .search-suggestions a:hover,
+  .search-suggestions a[aria-selected="true"] {
+    background-color: #FFDE00;
+  }
+
+  /* BROWSE PAGE */
+  .browse {
+    width: 100%;
+    padding: 1rem 0;
+  }
+  .browse h1 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    text-decoration: underline;
+  }
+  .browse > p a,
+  .notice a {
+    text-decoration: underline;
+  }
+  .browse-search {
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .pokemon-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media only screen and (min-width: 640px) {
+    .pokemon-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media only screen and (min-width: 1024px) {
+    .pokemon-list {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  /* A message in place of the page's content. */
+  .notice {
+    padding: 2rem;
     text-align: center;
+  }
+  .notice h1 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  /* Links by letter and by generation */
+  .index-links {
+    padding: 0 1rem 0.75rem;
+  }
+  .index-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.375rem;
+    max-width: 70rem;
+    margin: 0 auto;
+    list-style: none;
+  }
+  .index-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 0.5rem;
+    border: 2px solid black;
+    border-radius: 6px;
+    background-color: white;
+    white-space: nowrap;
+  }
+  .index-links a:hover,
+  .index-links a[aria-current] {
+    background-color: var(--main-screen-bg-color);
+  }
+  .index-links a[aria-current] {
+    box-shadow: inset 2px 2px rgba(0, 0, 0, 0.35);
+  }
+  /* Nothing matches this together with the other filter. */
+  .index-links a[aria-disabled] {
+    border-color: #a3a3a3;
+    background-color: #dcdcdc;
+    color: #666;
+    cursor: not-allowed;
+  }
+  .index-links a:focus-visible {
+    outline: 3px solid #3B4CCA;
+    outline-offset: 1px;
+  }
+  /* Same look as the homepage's favorites. */
+  .list-entry {
+    display: grid;
+    grid-template:
+      "sprite number" auto
+      "sprite name" auto / 56px minmax(0, 1fr);
+    align-content: center;
+    column-gap: 0.5rem;
+    margin: 0.375rem;
+    padding: 0.375rem 0.5rem;
+    border: 3px solid black;
+    border-radius: 8px;
+    background-color: var(--main-screen-bg-color);
+    color: black;
+    line-height: 1.1;
+    text-align: left;
+  }
+  .list-entry:hover {
+    background-color: #FFDE00;
+  }
+  .list-entry:focus-visible {
+    outline: 3px solid #3B4CCA;
+    outline-offset: 1px;
+  }
+  .list-sprite {
+    grid-area: sprite;
+    align-self: center;
+    width: 56px;
+    height: 56px;
+  }
+  .list-number {
+    grid-area: number;
+    align-self: end;
+  }
+  .list-name {
+    grid-area: name;
+    overflow-wrap: break-word;
+  }
+
+  .browse-selects {
+    display: none;
+  }
+  .browse-select {
+    appearance: none;
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0 2rem 0 0.75rem;
+    border: 3px solid black;
+    border-radius: 8px;
+    background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z'/%3E%3C/svg%3E") no-repeat right 0.75rem center;
+    color: black;
+    font-family: inherit;
+    font-size: 1.25rem;
+  }
+  .browse-select:focus-visible {
+    outline: 3px solid #3B4CCA;
+    outline-offset: 2px;
+  }
+
+  /* Phones: dropdowns instead of rows of links. */
+  @media only screen and (max-width: 639px) {
+    .browse-selects {
+      display: flex;
+      gap: 0.5rem;
+      box-sizing: border-box;
+      max-width: 32rem; /* the search box's 30rem plus the padding */
+      margin: 0 auto;
+      padding: 0 1rem 0.75rem;
+    }
+    /* The dropdowns have their own "All" choices. */
+    .index-links,
+    .see-all {
+      display: none;
+    }
+    /* Long names don't fit beside the picture, so they go below it. */
+    .list-entry {
+      grid-template:
+        "number sprite" auto
+        "name name" auto / minmax(0, 1fr) 56px;
+      align-content: start;
+    }
+    .list-number {
+      align-self: center;
+    }
+  }
+
+  /* HEADER: looks like the top of the pokedex. */
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    height: 64px;
+    padding: 0 1.25rem;
+    border-bottom: 3px solid black;
+    background-color: var(--main-bg-color);
+  }
+  .site-name {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: 'Jersey 15', system-ui, sans-serif;
+    font-size: 1.625rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .site-lens {
+    flex: none;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    border: 3px solid black;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 32%, #85bfff 0 20%, #3298cb 23%);
+    box-shadow: inset 0 0 0 3px white;
+  }
+  .site-lights {
+    display: flex;
+    gap: 6px;
+  }
+  .site-lights i {
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    border: 2px solid black;
+    border-radius: 50%;
+    background-color: #ff0000;
+  }
+  .site-lights i:nth-child(2) {
+    background-color: #fecb65;
+  }
+  .site-lights i:nth-child(3) {
+    background-color: #32cb65;
+  }
+  .site-nav {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .site-nav a {
+    display: flex;
+    align-items: center;
+    height: 38px;
+    padding: 0 0.875rem;
+    border: 2px solid black;
+    border-radius: 6px;
+    background-color: white;
+    font-size: 1.375rem;
+  }
+  .site-nav a:hover {
+    background-color: #FFDE00;
+  }
+  .site-nav .nav-current {
+    background-color: var(--main-screen-bg-color);
+    box-shadow: inset 2px 2px rgba(0, 0, 0, 0.35);
+  }
+  .site-name:focus-visible,
+  .site-nav a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+  }
+  @media only screen and (max-width: 639px) {
+    .site-header {
+      height: 52px;
+      padding: 0 0.625rem;
+    }
+    .site-name {
+      gap: 0.375rem;
+      font-size: 1.125rem;
+    }
+    .site-lens {
+      width: 30px;
+      height: 30px;
+      box-shadow: inset 0 0 0 2px white;
+    }
+    .site-lights {
+      display: none;
+    }
+    .site-nav {
+      gap: 0.375rem;
+    }
+    .site-nav a {
+      height: 34px;
+      padding: 0 0.5rem;
+      font-size: 1.125rem;
+    }
+  }
+
+  /* The smallest phones. */
+  @media only screen and (max-width: 359px) {
+    .site-name {
+      font-size: 0.9375rem;
+    }
+    .site-lens {
+      width: 26px;
+      height: 26px;
+    }
+    .site-nav a {
+      padding: 0 0.375rem;
+    }
+  }
+
+  /* HOMEPAGE */
+  .home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+    padding-top: 1.5rem;
+  }
+  .home-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0 1rem;
+  }
+  .home-hero h1 {
+    font-size: clamp(1.5rem, 7.5vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  .home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .home-pokedex {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  .home-details {
+    display: none;
+    text-decoration: underline;
+  }
+  .home-favorites {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 60rem;
+    padding: 0 1rem;
+  }
+  .home-favorites h2 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+  .home-favorites ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    list-style: none;
+  }
+  @media only screen and (min-width: 640px) {
+    .home-favorites ul {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+  .home-favorites a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem;
+    border: 3px solid black;
+    border-radius: 8px;
+    background-color: var(--main-screen-bg-color);
+  }
+  .home-favorites a:hover {
+    background-color: #FFDE00;
+  }
+  .home-favorites img {
+    width: 96px;
+    height: 96px;
+    image-rendering: pixelated;
+  }
+  .home-footer {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 1.25rem 1rem;
+    border-top: 3px solid black;
+    font-size: 1.125rem;
+  }
+  .home-footer a {
+    text-decoration: underline;
+  }
+
+  /* Tablets: small enough that the favorites fit below it. */
+  @media only screen and (min-width: 640px) {
+    .home #pokedex {
+      zoom: 1.2;
+    }
+  }
+
+  /* Desktop: the pokedex sits beside everything else. */
+  @media only screen and (min-width: 1024px) {
+    .home {
+      display: grid;
+      grid-template:
+        ". hero pokedex ." auto
+        ". favorites pokedex ." 1fr
+        "footer footer footer footer" auto / 1fr minmax(0, 30rem) auto 1fr;
+      gap: 1.5rem;
+    }
+    .home-hero {
+      grid-area: hero;
+      align-items: flex-start;
+      padding: 0;
+    }
+    .home-hero h1 {
+      font-size: 2.125rem;
+    }
+    .home-pokedex {
+      grid-area: pokedex;
+      justify-content: center;
+    }
+    .home-favorites {
+      grid-area: favorites;
+      padding: 0;
+    }
+    .home-favorites h2 {
+      margin-bottom: 0.5rem;
+      text-align: left;
+    }
+    .home-favorites ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .home-footer {
+      grid-area: footer;
+    }
+  }
+  @media only screen and (min-width: 1280px) {
+    .home #pokedex {
+      zoom: 1.6;
+    }
+  }
+
+  /* On phones show only the half with the picture, name and arrows. */
+  @media only screen and (max-width: 639px) {
+    .home #right-panel {
+      display: none;
+    }
+    .home #left-panel {
+      border-radius: 10px;
+    }
+    .home-details {
+      display: block;
+    }
+  }
+
+  @media only screen and (max-width: 767px) {
+    .home-favorites a {
+      padding: 0.25rem 0;
+      font-size: 1.125rem;
+    }
+    .home-favorites img {
+      width: 72px;
+      height: 72px;
+    }
+  }
+
+  /* BACK TO TOP */
+  .back-to-top {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 5;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s, visibility 0.2s, transform 0.15s, background-color 0.15s;
+  }
+  .back-to-top-visible {
+    visibility: visible;
+    opacity: 1;
+  }
+  /* Only for a mouse, because on touch screens hover sticks after a tap. */
+  @media (hover: hover) {
+    .back-to-top:hover {
+      background-color: white;
+      filter: none;
+      transform: translateY(-4px);
+    }
+  }
+  .back-to-top:active {
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .back-to-top:hover {
+      transform: none;
+    }
   }
