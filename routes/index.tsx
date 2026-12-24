@@ -1,28 +1,83 @@
+import { Handlers, PageProps } from "$fresh/server.ts";
 import { Layout } from "../components/Layout.tsx";
-// deno-lint-ignore no-explicit-any
-export default function Home(props: any) {
+import { Pokedex } from "../components/Pokedex.tsx";
+import PokemonSearch from "../islands/PokemonSearch.tsx";
+import {
+  displayName,
+  getPokedexEntry,
+  PokedexEntry,
+  randomPokemonId,
+  spriteUrl,
+} from "../utils/pokemon.ts";
+
+const FAVORITES = [
+  { id: 1, name: "bulbasaur" },
+  { id: 4, name: "charmander" },
+  { id: 7, name: "squirtle" },
+  { id: 25, name: "pikachu" },
+  { id: 133, name: "eevee" },
+  { id: 143, name: "snorlax" },
+];
+
+export const handler: Handlers<PokedexEntry | null> = {
+  async GET(_, ctx) {
+    try {
+      return ctx.render(await getPokedexEntry(randomPokemonId()));
+    } catch (error) {
+      // The rest of the page is still useful without the pokedex.
+      console.error("Could not load a random pokemon", error);
+      return ctx.render(null);
+    }
+  },
+};
+
+export default function Home({ data: entry }: PageProps<PokedexEntry | null>) {
   const meta = {
-    title: "Pokedex Viewer",
-    description: "This is a pokemon viewing website thru the original pokedex. Information is gathered from pok",
-    canonical: "http://example.com/path/to/page",
-    meta: {
-      charset: "utf-8",
-      name: {
-        keywords: "react,meta,document,html,tags",
-      },
-    },
+    description: "Look up any Pokémon in a working Pokédex. Search by name, browse the full list, or meet a random one.",
   };
 
-  const cardStyle = `rounded border-2 border-[#CC0000] p-2 lg:w-1/2 w-5/6`
-  
   return (
-      <Layout {...meta}>
-        <article class='flex flex-col gap-2 items-center w-1/2 pt-10'>
-          <h1 class={cardStyle}>Welcome to the pokemon viewing website</h1>
-          <p class={cardStyle}>Checkout out the pokemon link to view all pokemon.</p>
-          <p class={cardStyle}>Pokemon list and information gathered from <a class='hover:underline' href='https://pokeapi.co/' target='_blank' alt='poke api link'>PokeApi</a></p>
-          <p class={cardStyle}>The pokedex html/css originated from this <a class='hover:underline' href='https://codepen.io/oryamne/pen/vYKXbgZ?editors=1100' target='_blank' alt='codepen link'>codepen</a>, and then modified to fit different buttons and display information from the poke.api.</p>
-        </article>
-      </Layout>
+    <Layout {...meta} current="home">
+      <div class="home">
+        <section class="home-hero">
+          <h1>Who's that Pokémon?</h1>
+          <PokemonSearch />
+          <div class="home-actions">
+            <a class="chunky-button chunky-button-yellow" href="/random">Surprise me</a>
+            <a class="chunky-button" href="/pokemon">Browse all Pokémon</a>
+          </div>
+        </section>
+
+        {entry && (
+          <section class="home-pokedex" aria-label="A random Pokémon">
+            <Pokedex {...entry} />
+            <a class="home-details" href={`/pokemon/${entry.pokemon.name}`}>
+              See {displayName(entry.pokemon.name)}'s stats and moves
+            </a>
+          </section>
+        )}
+
+        <section class="home-favorites">
+          <h2>Familiar faces</h2>
+          <ul>
+            {FAVORITES.map(({ id, name }) => (
+              <li key={id}>
+                <a href={`/pokemon/${name}`}>
+                  <img src={spriteUrl(id)} alt="" width="96" height="96" />
+                  <span>{name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <footer class="home-footer">
+          <p>
+            Pokémon data from <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokéAPI</a>.
+            Pokédex artwork adapted from <a href="https://codepen.io/oryamne/pen/vYKXbgZ?editors=1100" target="_blank" rel="noopener">this CodePen</a> by oryamne.
+          </p>
+        </footer>
+      </div>
+    </Layout>
   );
 }

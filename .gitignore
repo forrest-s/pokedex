@@ -4,6 +4,9 @@
 
 /node_modules
 
+# Fresh build output
+/_fresh/
+
 .env
 *.orig
 *.pyc

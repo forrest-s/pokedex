@@ -1,24 +1,27 @@
 import { PageProps } from "$fresh/server.ts";
 import { Layout } from "../../components/Layout.tsx"
 
+// Route params arrive URL-encoded, so "mr mime" comes in as "mr%20mime".
+function decodeName(name: string) {
+  try {
+    return decodeURIComponent(name);
+  } catch {
+    return name;
+  }
+}
+
 export default function Greet(props: PageProps) {
+  const name = decodeName(props.params.name);
   const meta = {
-    title: "Some Meta Title",
-    description: "I am a description, and I can create multiple tags",
-    canonical: "http://example.com/path/to/page",
-    meta: {
-      charset: "utf-8",
-      name: {
-        keywords: "react,meta,document,html,tags",
-      },
-    },
+    title: `Hello ${name}`,
+    description: `A greeting for ${name}.`,
   };
 
 
   return (
     <>
       <Layout {...meta}>
-        <h1>Hello {props.params.name}</h1>
+        <h1>Hello {name}</h1>
       </Layout>
     </>);
 }
