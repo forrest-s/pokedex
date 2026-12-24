@@ -1,11 +1,9 @@
-### Deno ###
 /.idea/
 /.vscode/
 
-/node_modules
-
-# Fresh build output
-/_fresh/
+/node_modules/
+/test-results/
+/playwright-report/
 
 .env
 *.orig

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Viewer | Pokédex</title>
+    <meta name="description" content="See any Pokémon's height, weight, types, abilities and moves in a working Pokédex.">
+    <link rel="icon" href="static/favicon.ico">
+    <link rel="stylesheet" href="static/poke.css">
+    <script src="js/sprite-bounds.js" defer></script>
+    <script src="js/pokemon.js" defer></script>
+    <script src="js/pokedex.js" defer></script>
+    <script src="js/viewer.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-name" href="index.html">
+        <span class="site-lens" aria-hidden="true"></span>
+        <span class="site-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        Pokédex
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="viewer.html" class="nav-current" aria-current="page">Viewer</a>
+        <a href="pokemon.html">All</a>
+      </nav>
+    </header>
+    <noscript><p class="notice">This site needs JavaScript to look up Pokémon.</p></noscript>
+    <main>
+      <!-- js/viewer.js fills this in. -->
+      <article id="pokedexLayout"></article>
+
+      <section class="notice" role="alert" hidden>
+        <h1></h1>
+        <p><a href="pokemon.html">See all Pokémon</a></p>
+      </section>
+    </main>
+  </body>
+</html>

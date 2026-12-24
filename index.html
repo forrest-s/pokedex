@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pokédex</title>
+    <meta name="description" content="Look up any Pokémon in a working Pokédex. Search by name, browse the full list, or meet a random one.">
+    <link rel="icon" href="static/favicon.ico">
+    <link rel="stylesheet" href="static/poke.css">
+    <script src="js/sprite-bounds.js" defer></script>
+    <script src="js/pokemon.js" defer></script>
+    <script src="js/pokedex.js" defer></script>
+    <script src="js/search.js" defer></script>
+    <script src="js/home.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-name" href="index.html">
+        <span class="site-lens" aria-hidden="true"></span>
+        <span class="site-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        Pokédex
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html" class="nav-current" aria-current="page">Home</a>
+        <a href="viewer.html">Viewer</a>
+        <a href="pokemon.html">All</a>
+      </nav>
+    </header>
+    <noscript><p class="notice">This site needs JavaScript to look up Pokémon.</p></noscript>
+    <main>
+      <div class="home">
+        <section class="home-hero">
+          <h1>Who's that Pokémon?</h1>
+          <form class="search" action="pokemon.html" method="get" role="search">
+            <div class="search-field">
+              <input
+                type="search"
+                name="q"
+                aria-label="Search for a Pokémon"
+                placeholder="Search for a Pokémon"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                required
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="search-suggestions"
+              >
+              <div id="search-suggestions" class="search-suggestions" role="listbox" aria-label="Suggestions" hidden></div>
+            </div>
+            <button class="chunky-button" type="submit">Search</button>
+          </form>
+          <div class="home-actions">
+            <a class="chunky-button chunky-button-yellow" href="viewer.html?random">Surprise me</a>
+            <a class="chunky-button" href="pokemon.html">Browse all Pokémon</a>
+          </div>
+        </section>
+
+        <!-- js/home.js fills this in. -->
+        <section class="home-pokedex" aria-label="A random Pokémon">
+          <div class="pokedex-container"></div>
+          <a class="home-details" href="viewer.html">Loading...</a>
+        </section>
+
+        <section class="home-favorites">
+          <h2>Familiar faces</h2>
+          <ul>
+            <li>
+              <a href="viewer.html?name=bulbasaur">
+                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="" width="96" height="96">
+                <span>bulbasaur</span>
+              </a>
+            </li>
+            <li>
+              <a href="viewer.html?name=charmander">
+                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="" width="96" height="96">
+                <span>charmander</span>
+              </a>
+            </li>
+            <li>
+              <a href="viewer.html?name=squirtle">
+                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" alt="" width="96" height="96">
+                <span>squirtle</span>
+              </a>
+            </li>
+            <li>
+              <a href="viewer.html?name=pikachu">
+                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="" width="96" height="96">
+                <span>pikachu</span>
+              </a>
+            </li>
+            <li>
+              <a href="viewer.html?name=eevee">
+                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png" alt="" width="96" height="96">
+                <span>eevee</span>
+              </a>
+            </li>
+            <li>
+              <a href="viewer.html?name=snorlax">
+                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/143.png" alt="" width="96" height="96">
+                <span>snorlax</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <footer class="home-footer">
+          <p>
+            Pokémon data from <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokéAPI</a>.
+            Pokédex artwork adapted from <a href="https://codepen.io/oryamne/pen/vYKXbgZ?editors=1100" target="_blank" rel="noopener">this CodePen</a> by oryamne.
+          </p>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>

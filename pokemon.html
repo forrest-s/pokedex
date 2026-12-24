@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>All Pokémon | Pokédex</title>
+    <meta name="description" content="Browse every Pokémon by letter or generation, or search for one by name.">
+    <link rel="icon" href="static/favicon.ico">
+    <link rel="stylesheet" href="static/poke.css">
+    <script src="js/sprite-bounds.js" defer></script>
+    <script src="js/pokemon.js" defer></script>
+    <script src="js/filters.js" defer></script>
+    <script src="js/search.js" defer></script>
+    <script src="js/browse.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-name" href="index.html">
+        <span class="site-lens" aria-hidden="true"></span>
+        <span class="site-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        Pokédex
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="viewer.html">Viewer</a>
+        <a href="pokemon.html" class="nav-current" aria-current="page">All</a>
+      </nav>
+    </header>
+    <noscript><p class="notice">This site needs JavaScript to look up Pokémon.</p></noscript>
+    <main>
+      <!-- js/browse.js fills in the filters and the list. -->
+      <section class="browse">
+        <h1 id="browse-title">Select a Pokémon to view</h1>
+        <p id="browse-range" hidden></p>
+        <div class="browse-search">
+          <form class="search" action="pokemon.html" method="get" role="search">
+            <div class="search-field">
+              <input
+                type="search"
+                name="q"
+                aria-label="Search for a Pokémon"
+                placeholder="Search for a Pokémon"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                required
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="search-suggestions"
+              >
+              <div id="search-suggestions" class="search-suggestions" role="listbox" aria-label="Suggestions" hidden></div>
+            </div>
+            <button class="chunky-button" type="submit">Search</button>
+          </form>
+        </div>
+
+        <!-- Phones get the dropdowns, wider screens get the links. -->
+        <div class="browse-selects">
+          <select id="letter-select" class="browse-select" aria-label="Pokémon by letter" autocomplete="off"></select>
+          <select id="gen-select" class="browse-select" aria-label="Pokémon by generation" autocomplete="off"></select>
+        </div>
+        <nav class="index-links" aria-label="Pokémon by letter"><ul id="letter-links"></ul></nav>
+        <nav class="index-links" aria-label="Pokémon by generation"><ul id="gen-links"></ul></nav>
+
+        <p id="browse-message" role="status" hidden></p>
+        <p id="see-all" hidden><a href="pokemon.html">See all Pokémon</a></p>
+        <section id="pokemon-list" class="pokemon-list"></section>
+      </section>
+
+      <button type="button" class="chunky-button chunky-button-yellow back-to-top" aria-label="Back to top" title="Back to top">
+        <svg width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true">
+          <path d="M4 1h2v1h1v1h1v1h1v2H7V5H6v4H4V5H3v1H1V4h1V3h1V2h1z" />
+        </svg>
+      </button>
+    </main>
+  </body>
+</html>
